@@ -27,4 +27,58 @@ public class CategoriaReceta {
 
     @Column(name = "id_usuario_creador", nullable = false)
     private UUID idUsuarioCreador;
+
+
+    
+    public CategoriaReceta() {
+    }
+
+
+    public CategoriaReceta(UUID id, String nombre, String descripcion, Boolean activa, UUID idUsuarioCreador) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.activa = activa;
+        this.idUsuarioCreador = idUsuarioCreador;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public Boolean getActiva() {
+        return activa;
+    }
+
+    public void setActiva(Boolean activa) {
+        this.activa = activa;
+    }
+
+    public UUID getIdUsuarioCreador() {
+        return idUsuarioCreador;
+    }
+
+    public void setIdUsuarioCreador(UUID idUsuarioCreador) {
+        this.idUsuarioCreador = idUsuarioCreador;
+    }
 }
