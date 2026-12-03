@@ -1,15 +1,15 @@
 package com.example.NutreAppBack2.models.recetario;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import jakarta.persistence.OneToMany;
-import java.util.List;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -32,16 +32,12 @@ public class CategoriaReceta {
     @Column(name = "id_usuario_creador", nullable = false)
     private UUID idUsuarioCreador;
 
-
     @OneToMany(mappedBy = "categoriaReceta")
     @JsonManagedReference(value = "categoriareceta-receta")
     private List<Receta> recetas;
 
-
-    
     public CategoriaReceta() {
     }
-
 
     public CategoriaReceta(UUID id, String nombre, String descripcion, Boolean activa, UUID idUsuarioCreador) {
         this.id = id;
@@ -89,17 +85,13 @@ public class CategoriaReceta {
 
     public void setIdUsuarioCreador(UUID idUsuarioCreador) {
         this.idUsuarioCreador = idUsuarioCreador;
-    
     }
 
-
     public List<Receta> getRecetas() {
-    return recetas;
-}
+        return recetas;
+    }
 
-public void setRecetas(List<Receta> recetas) {
-    this.recetas = recetas;
+    public void setRecetas(List<Receta> recetas) {
+        this.recetas = recetas;
+    }
 }
-}
-
-
