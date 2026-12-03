@@ -14,4 +14,6 @@ public interface ICategoriaRecetaRepositorio extends JpaRepository<CategoriaRece
 
     List<CategoriaReceta> findByActivaTrue();
 
+    List<CategoriaReceta> findByIdUsuarioCreador(UUID idUsuarioCreador);
+
 }
