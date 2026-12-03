@@ -21,4 +21,10 @@ public class CategoriaRecetaValidacion {
         }
     }
 
+    public void validarDescripcion(String descripcion) {
+        if (descripcion != null && descripcion.length() > 255) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La descripcion no puede tener mas de 255 caracteres");
+        }
+    }
+
 }
