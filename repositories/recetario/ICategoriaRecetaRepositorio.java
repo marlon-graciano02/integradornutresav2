@@ -16,4 +16,6 @@ public interface ICategoriaRecetaRepositorio extends JpaRepository<CategoriaRece
 
     List<CategoriaReceta> findByIdUsuarioCreador(UUID idUsuarioCreador);
 
+    boolean existsByNombreIgnoreCase(String nombre);
+
 }
