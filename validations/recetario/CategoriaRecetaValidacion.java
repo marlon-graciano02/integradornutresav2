@@ -27,4 +27,10 @@ public class CategoriaRecetaValidacion {
         }
     }
 
+    public void validarNombreNoRepetido(String nombre) {
+        if (repositorio.existsByNombreIgnoreCase(nombre)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El nombre ya está en uso");
+        }
+    }
+
 }
