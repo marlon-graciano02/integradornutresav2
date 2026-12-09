@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -48,6 +49,21 @@ public class CategoriaRecetaControlador {
     public ResponseEntity<Void> eliminar(@PathVariable UUID id) {
         servicio.eliminar(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/buscar/nombre")
+    public ResponseEntity<List<CategoriaReceta>> buscarPorNombre(@RequestParam String nombre) {
+        return ResponseEntity.ok(servicio.buscarPorNombreContainingIgnoreCase(nombre));
+    }
+
+    @GetMapping("/buscar/activa")
+    public ResponseEntity<List<CategoriaReceta>> buscarActivas() {
+        return ResponseEntity.ok(servicio.buscarPorActivaTrue());
+    }
+
+    @GetMapping("/buscar/usuario-creador")
+    public ResponseEntity<List<CategoriaReceta>> buscarPorUsuarioCreador(@RequestParam UUID idUsuarioCreador) {
+        return ResponseEntity.ok(servicio.buscarPorIdUsuarioCreador(idUsuarioCreador));
     }
 
 }
