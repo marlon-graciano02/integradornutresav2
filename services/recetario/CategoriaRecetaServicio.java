@@ -58,4 +58,16 @@ public class CategoriaRecetaServicio {
         return true;
     }
 
+    public List<CategoriaReceta> buscarPorNombreContainingIgnoreCase(String nombre) {
+        return repositorio.findByNombreContainingIgnoreCase(nombre);
+    }
+
+    public List<CategoriaReceta> buscarPorActivaTrue() {
+        return repositorio.findByActivaTrue();
+    }
+
+    public List<CategoriaReceta> buscarPorIdUsuarioCreador(UUID idUsuarioCreador) {
+        return repositorio.findByIdUsuarioCreador(idUsuarioCreador);
+    }
+
 }
